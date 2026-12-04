@@ -3,6 +3,10 @@ package com.aldisued.iot.monitoring.controller;
 import com.aldisued.iot.monitoring.dto.SensorReadingDto;
 import com.aldisued.iot.monitoring.entity.SensorReading;
 import com.aldisued.iot.monitoring.service.SensorReadingService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,11 +26,18 @@ public class SensorReadingController {
   //   perform entity vs dto mapping in Service layer (via helpers, e.g. via MapStruct),
   //   use early jakarta validations for input,
   //   check and handle null return values and unhandled exceptions as CONSISTENT http errors
-  //     (spring.mvc.problemdetails.enabled=true + ProblemDetail class)
+  //     (spring.mvc.problemdetails.enabled=true + ProblemDetail class,
+  //     but @ControllerAdvice is still preferred)
   // TODO(quickfix): return SensorReadingDto or @JsonIgnore in Sensor entity (see AGENTS.md)
-  // TODO: map null to http 404.
   @PostMapping
-  public SensorReading saveSensorReading(@RequestBody SensorReadingDto sensorReadingDto) {
-    return sensorReadingService.saveSensorReading(sensorReadingDto);
+  public ResponseEntity<?> saveSensorReading(
+      @Valid @RequestBody SensorReadingDto sensorReadingDto) {
+    SensorReading sensorReading = sensorReadingService.saveSensorReading(sensorReadingDto);
+    if (sensorReading == null) {
+      return ResponseEntity.of(
+          ProblemDetail.forStatusAndDetail(
+              HttpStatus.NOT_FOUND, "Sensor not found")).build();
+    }
+    return ResponseEntity.ok(sensorReading);
   }
 }

@@ -11,6 +11,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+// TODO(general): use separated ...RequestDto and ...ResponseDto for input/output,
+//   perform entity vs dto mapping in Service layer (via helpers, e.g. via MapStruct),
+//   use early jakarta validations for input,
+//   check and handle null return values and unhandled exceptions as CONSISTENT http errors
+//     (spring.mvc.problemdetails.enabled=true + ProblemDetail class,
+//     but @ControllerAdvice is still preferred)
 @RestController
 @RequestMapping("/alerts")
 public class AlertController {
@@ -21,11 +27,6 @@ public class AlertController {
     this.alertService = alertService;
   }
 
-  // TODO(general): use separated ...RequestDto and ...ResponseDto for input/output,
-  //   perform entity vs dto mapping in Service layer (via helpers, e.g. via MapStruct),
-  //   use early jakarta validations for input,
-  //   check and handle null return values and unhandled exceptions as CONSISTENT http errors
-  //     (spring.mvc.problemdetails.enabled=true + ProblemDetail class)
   @GetMapping(path = "/latest")
   public ResponseEntity<?> getLatest(@RequestParam UUID sensorId) {
     AlertDto alertDto = alertService.findLastAlertBySensorId(sensorId);
