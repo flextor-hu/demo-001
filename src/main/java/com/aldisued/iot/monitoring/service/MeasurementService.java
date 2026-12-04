@@ -32,15 +32,7 @@ public class MeasurementService {
 
   // TODO(general): transactional(readonly) for query only db access methods
   public Optional<Double> getAverageTemperature(LocalDateTime from, LocalDateTime to) {
-    List<SensorReading> sensorReadings = sensorReadingRepository
-        .findBySensorTypeAndTimestampBetween(SensorType.TEMPERATURE, from, to);
-    if (!sensorReadings.isEmpty()) {
-      Double avg = 0.0;
-      for (SensorReading sensorReading : sensorReadings) {
-        avg += sensorReading.getValue();
-      }
-      return Optional.of(avg / sensorReadings.size());
-    }
-    return Optional.empty();
+    return Optional.ofNullable(sensorReadingRepository
+        .findAverageValueBySensorTypeAndTimestampBetween(SensorType.TEMPERATURE, from, to));
   }
 }

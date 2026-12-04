@@ -15,7 +15,6 @@ public class MeasurementCalculatorService {
     if (deviation == null || !(deviation >= 0.0 && deviation <= 1.0)) {
       throw new IllegalArgumentException("deviation must be between 0.0 and 1.0");
     }
-    // TODO: there is an average calculation in MeasurementService, move to helper class
     Double average = 0.0;
     for (Double value : values) {
       if (value == null) {
