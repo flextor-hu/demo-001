@@ -1,5 +1,6 @@
 package com.aldisued.iot.monitoring.service;
 
+import com.aldisued.iot.monitoring.entity.SensorReading;
 import com.aldisued.iot.monitoring.entity.SensorType;
 import com.aldisued.iot.monitoring.repository.SensorReadingRepository;
 import java.time.LocalDateTime;
@@ -23,8 +24,15 @@ public class MeasurementService {
   }
 
   public Optional<Double> getAverageTemperature(LocalDateTime from, LocalDateTime to) {
-    // TODO: Task 7
+    List<SensorReading> sensorReadings = sensorReadingRepository
+        .findBySensorTypeAndTimestampBetween(SensorType.TEMPERATURE, from, to);
+    if (!sensorReadings.isEmpty()) {
+      Double avg = 0.0;
+      for (SensorReading sensorReading : sensorReadings) {
+        avg += sensorReading.getValue();
+      }
+      return Optional.of(avg / sensorReadings.size());
+    }
     return Optional.empty();
   }
-
 }
