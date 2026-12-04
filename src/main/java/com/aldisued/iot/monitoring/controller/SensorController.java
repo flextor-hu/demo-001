@@ -22,6 +22,12 @@ public class SensorController {
     this.sensorService = sensorService;
   }
 
+  // TODO(general): use separated ...RequestDto and ...ResponseDto for input/output,
+  //   perform entity vs dto mapping in Service layer (via helpers, e.g. via MapStruct),
+  //   use early jakarta validations for input,
+  //   check and handle null return values and unhandled exceptions as CONSISTENT http errors
+  //     (spring.mvc.problemdetails.enabled=true + ProblemDetail class)
+  // TODO(quickfix): return SensorDto or @JsonIgnore in Sensor entity (see AGENTS.md)
   @PostMapping
   public ResponseEntity<?> saveSensor(@Valid @RequestBody SensorDto sensorDto) {
     try {

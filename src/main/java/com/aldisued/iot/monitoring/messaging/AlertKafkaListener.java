@@ -13,6 +13,8 @@ public class AlertKafkaListener {
     this.alertService = alertService;
   }
 
+  // TODO: partial implementation without configuration and input/output error handling
+  //   see: https://docs.spring.io/spring-kafka/reference/kafka/receiving-messages/listener-annotation.html
   @KafkaListener(topics = {"sensor-alerts"}, groupId = "iot-monitoring")
   public void listen(AlertDto alertDto) {
     alertService.saveAlert(alertDto);

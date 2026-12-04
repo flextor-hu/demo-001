@@ -7,6 +7,7 @@ interface ValueChecker {
 
   String getAlertMessage(double value);
 
+  // TODO: revise system-wide locale settings (numbers, timestamps (timezones))
   default String format(String str, Object... values) {
     return String.format(Locale.ROOT, str, values);
   }

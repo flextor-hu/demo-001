@@ -96,6 +96,8 @@ public class Sensor {
     }
   }
 
+  // TODO: do not use mutable fields for hashcode calculations if the entity is used as key
+  //  in hashed collections
   @Override
   public boolean equals(Object o) {
     if (o == null || getClass() != o.getClass()) {

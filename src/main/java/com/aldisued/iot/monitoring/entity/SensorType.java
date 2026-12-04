@@ -1,5 +1,6 @@
 package com.aldisued.iot.monitoring.entity;
 
+// TODO: handle number formatting issues (rounding)
 public enum SensorType implements ValueChecker {
   ATMOSPHERIC_PRESSURE {
     @Override

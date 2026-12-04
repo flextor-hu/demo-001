@@ -13,6 +13,8 @@ public class SensorReadingListener {
     this.sensorReadingService = sensorReadingService;
   }
 
+  // TODO: partial implementation without configuration and input/output error handling
+  //   see: https://docs.spring.io/spring-kafka/reference/kafka/receiving-messages/listener-annotation.html
   @KafkaListener(topics = {"sensor-reading"}, groupId = "iot-monitoring")
   public void listen(SensorReadingDto sensorReadingDto) {
     sensorReadingService.saveSensorReading(sensorReadingDto);

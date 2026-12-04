@@ -43,7 +43,7 @@ public class AlertService {
             alertDto.timestamp(),
             sensor.get());
     alertRepository.save(alert);
-    // TODO: proper async message delivery or outbox is recommended
+    // TODO(general): proper async message delivery or outbox must be used
     try {
       kafkaTemplate.send(TOPIC, alertDto);
     } catch (Exception ex) {
@@ -53,6 +53,7 @@ public class AlertService {
     return alert;
   }
 
+  // TODO(general): transactional(readonly) for query only db access methods
   public AlertDto findLastAlertBySensorId(UUID sensorId) {
     Optional<Alert> latestAlert = alertRepository.findFirstBySensorId(
         sensorId,

@@ -18,6 +18,7 @@ public class MeasurementService {
     this.sensorReadingRepository = sensorReadingRepository;
   }
 
+  // TODO(general): transactional(readonly) for query only db access methods
   public List<Double> getMeasurementValuesBySensorType(SensorType sensorType, LocalDateTime from,
       LocalDateTime to) {
     List<SensorReading> sensorReadings = sensorReadingRepository
@@ -29,6 +30,7 @@ public class MeasurementService {
     return values;
   }
 
+  // TODO(general): transactional(readonly) for query only db access methods
   public Optional<Double> getAverageTemperature(LocalDateTime from, LocalDateTime to) {
     List<SensorReading> sensorReadings = sensorReadingRepository
         .findBySensorTypeAndTimestampBetween(SensorType.TEMPERATURE, from, to);

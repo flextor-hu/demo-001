@@ -14,6 +14,8 @@ public class SensorService {
     this.sensorRepository = sensorRepository;
   }
 
+  // TODO(general): make persistence methods transactional,
+  //   force uniqueness close to persistence layer (db constraint) as well (instead of pre-checking)
   public Sensor saveSensor(SensorDto sensor) {
     return sensorRepository.save(new Sensor(
         sensor.name(),
