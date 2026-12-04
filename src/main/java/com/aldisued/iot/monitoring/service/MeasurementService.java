@@ -4,6 +4,7 @@ import com.aldisued.iot.monitoring.entity.SensorReading;
 import com.aldisued.iot.monitoring.entity.SensorType;
 import com.aldisued.iot.monitoring.repository.SensorReadingRepository;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
@@ -19,8 +20,13 @@ public class MeasurementService {
 
   public List<Double> getMeasurementValuesBySensorType(SensorType sensorType, LocalDateTime from,
       LocalDateTime to) {
-    // TODO: Task 8
-    return List.of();
+    List<SensorReading> sensorReadings = sensorReadingRepository
+        .findBySensorTypeAndTimestampBetweenOrderByTimestampAsc(sensorType, from, to);
+    List<Double> values = new ArrayList<>();
+    for (SensorReading sensorReading : sensorReadings) {
+      values.add(sensorReading.getValue());
+    }
+    return values;
   }
 
   public Optional<Double> getAverageTemperature(LocalDateTime from, LocalDateTime to) {

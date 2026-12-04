@@ -11,4 +11,9 @@ public interface SensorReadingRepository extends JpaRepository<SensorReading, St
       SensorType type,
       LocalDateTime from,
       LocalDateTime to);
+
+  List<SensorReading> findBySensorTypeAndTimestampBetweenOrderByTimestampAsc(
+      SensorType type,
+      LocalDateTime from,
+      LocalDateTime to);
 }
