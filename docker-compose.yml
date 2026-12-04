@@ -10,8 +10,12 @@ services:
       POSTGRES_USER: monitoring_user
       POSTGRES_PASSWORD: IOT123!
     ports:
-     - "5432:5432"
+      - "5432:5432"
 
+  kafka:
+    image: apache/kafka:4.2.0
+    ports:
+      - "9092:9092"
 
 volumes:
   postgres_data:
