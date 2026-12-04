@@ -1,0 +1,15 @@
+package com.aldisued.iot.monitoring.messaging;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.kafka.support.converter.JacksonJsonMessageConverter;
+import org.springframework.kafka.support.converter.RecordMessageConverter;
+
+@Configuration
+public class KafkaJsonConfig {
+
+  @Bean
+  public RecordMessageConverter kafkaJsonMessageConverter() {
+    return new JacksonJsonMessageConverter();
+  }
+}
