@@ -7,28 +7,30 @@ import com.aldisued.iot.monitoring.repository.AlertRepository;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
 import java.util.Optional;
 import java.util.UUID;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class AlertService {
 
-  private static final Logger LOG = LoggerFactory.getLogger(AlertService.class);
   private static final String TOPIC = "alerts";
 
   private final AlertRepository alertRepository;
   private final SensorRepository sensorRepository;
   private final KafkaTemplate<String, AlertDto> kafkaTemplate;
 
+  private final ApplicationEventPublisher events;
+
   public AlertService(AlertRepository alertRepository, SensorRepository sensorRepository,
-      KafkaTemplate<String, AlertDto> kafkaTemplate) {
+      KafkaTemplate<String, AlertDto> kafkaTemplate, ApplicationEventPublisher events) {
     this.alertRepository = alertRepository;
     this.sensorRepository = sensorRepository;
     this.kafkaTemplate = kafkaTemplate;
+    this.events = events;
   }
 
   @Transactional
@@ -43,14 +45,13 @@ public class AlertService {
             alertDto.timestamp(),
             sensor.get());
     alertRepository.save(alert);
-    // TODO(general): proper async message delivery or outbox must be used
-    try {
-      kafkaTemplate.send(TOPIC, alertDto);
-    } catch (Exception ex) {
-      // workaround
-      LOG.warn("Alert for sensor {} not published to Kafka", alertDto.sensorId(), ex);
-    }
+    events.publishEvent(new AlertCreatedEvent(alertDto));
     return alert;
+  }
+
+  @ApplicationModuleListener
+  void on(AlertCreatedEvent event) {
+    kafkaTemplate.send(TOPIC, event.alertDto()).join();
   }
 
   @Transactional(readOnly = true)

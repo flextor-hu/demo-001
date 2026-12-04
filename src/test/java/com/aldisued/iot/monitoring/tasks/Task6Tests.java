@@ -63,7 +63,6 @@ public class Task6Tests extends IntegrationTestBase {
   }
 
   @Test
-  @Transactional
   public void verifyKafkaMessage() {
     var alertDto = testAlertDto();
 
@@ -71,7 +70,7 @@ public class Task6Tests extends IntegrationTestBase {
 
     Mockito.verify(
         kafkaTemplate,
-        Mockito.times(1)).send(eq("alerts"), eq(alertDto)
+        Mockito.timeout(5000).times(1)).send(eq("alerts"), eq(alertDto)
     );
   }
 
