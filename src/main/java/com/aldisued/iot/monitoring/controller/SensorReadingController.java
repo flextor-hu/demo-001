@@ -28,7 +28,6 @@ public class SensorReadingController {
   //   check and handle null return values and unhandled exceptions as CONSISTENT http errors
   //     (spring.mvc.problemdetails.enabled=true + ProblemDetail class,
   //     but @ControllerAdvice is still preferred)
-  // TODO(quickfix): return SensorReadingDto or @JsonIgnore in Sensor entity (see AGENTS.md)
   @PostMapping
   public ResponseEntity<?> saveSensorReading(
       @Valid @RequestBody SensorReadingDto sensorReadingDto) {
@@ -38,6 +37,10 @@ public class SensorReadingController {
           ProblemDetail.forStatusAndDetail(
               HttpStatus.NOT_FOUND, "Sensor not found")).build();
     }
-    return ResponseEntity.ok(sensorReading);
+    return ResponseEntity.ok(
+        new SensorReadingDto(
+            sensorReading.getSensor().getId(),
+            sensorReading.getValue(),
+            sensorReading.getTimestamp()));
   }
 }

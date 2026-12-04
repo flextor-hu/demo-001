@@ -1,6 +1,8 @@
 package com.aldisued.iot.monitoring.controller;
 
 import com.aldisued.iot.monitoring.dto.SensorDto;
+import com.aldisued.iot.monitoring.dto.SensorResponseDto;
+import com.aldisued.iot.monitoring.entity.Sensor;
 import com.aldisued.iot.monitoring.service.SensorService;
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -28,12 +30,16 @@ public class SensorController {
     this.sensorService = sensorService;
   }
 
-  // TODO(quickfix): return SensorDto or @JsonIgnore in Sensor entity (see AGENTS.md)
   @PostMapping
   public ResponseEntity<?> saveSensor(
       @Valid @RequestBody SensorDto sensorDto) {
     try {
-      return ResponseEntity.ok(sensorService.saveSensor(sensorDto));
+      Sensor sensor = sensorService.saveSensor(sensorDto);
+      return ResponseEntity.ok(
+          new SensorResponseDto(
+              sensor.getId(),
+              sensor.getName(),
+              sensor.getType()));
     } catch (DataIntegrityViolationException ex) {
       // TODO: we should narrow this generic branch (custom exception or checking its details)
       return ResponseEntity.of(

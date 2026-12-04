@@ -1,5 +1,6 @@
 package com.aldisued.iot.monitoring.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -30,9 +31,11 @@ public class Sensor {
   private SensorType type;
 
   @OneToMany(mappedBy = "sensor", cascade = CascadeType.ALL)
+  @JsonIgnore
   private List<SensorReading> sensorReadings = new ArrayList<>();
 
   @OneToMany(mappedBy = "sensor", cascade = CascadeType.ALL)
+  @JsonIgnore
   private List<Alert> alerts = new ArrayList<>();
 
   public Sensor() {}
