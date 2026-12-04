@@ -73,4 +73,21 @@ public class Alert {
   public void setSensor(Sensor sensor) {
     this.sensor = sensor;
   }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    // instanceof and the getter keep the comparison working for Hibernate proxies.
+    if (!(o instanceof Alert other)) {
+      return false;
+    }
+    return id != null && id.equals(other.getId());
+  }
+
+  @Override
+  public int hashCode() {
+    return Alert.class.hashCode();
+  }
 }

@@ -12,7 +12,6 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.UUID;
 
 @Table(name = "sensors")
@@ -96,20 +95,20 @@ public class Sensor {
     }
   }
 
-  // TODO: do not use mutable fields for hashcode calculations if the entity is used as key
-  //  in hashed collections
   @Override
   public boolean equals(Object o) {
-    if (o == null || getClass() != o.getClass()) {
+    if (this == o) {
+      return true;
+    }
+    // instanceof and the getter keep the comparison working for Hibernate proxies.
+    if (!(o instanceof Sensor other)) {
       return false;
     }
-    Sensor sensor = (Sensor) o;
-    return Objects.equals(id, sensor.id) && Objects.equals(name, sensor.name)
-        && type == sensor.type;
+    return id != null && id.equals(other.getId());
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, type);
+    return Sensor.class.hashCode();
   }
 }
