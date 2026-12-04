@@ -6,8 +6,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-// TODO: SensorReading id type is Long, keep it in sync.
-public interface SensorReadingRepository extends JpaRepository<SensorReading, String> {
+public interface SensorReadingRepository extends JpaRepository<SensorReading, Long> {
   List<SensorReading> findBySensorTypeAndTimestampBetween(
       SensorType type,
       LocalDateTime from,
