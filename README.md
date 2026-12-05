@@ -5,6 +5,30 @@ The project has already been started, and we are looking for it to be completed.
 
 ---
 
+## ✅ Submission
+
+The submitted solution is `feat/sensor-monitoring-tasks-reviewed` (also on `main`).
+
+| Branch | Content |
+|---|---|
+| `feat/sensor-monitoring-tasks` | Solution of tasks 1 to 10, followed by my code review as `TODO` comments |
+| `feat/sensor-monitoring-tasks-reviewed` | Fixes for those review comments: the submission |
+
+Known limitations:
+
+- Alerts are published to Kafka synchronously inside the database transaction.
+  Any error thrown by `send()` is logged, so no rollback happens. An outbox would be the proper solution (see the remaining `TODO` in `AlertService`).
+- Kafka messages have no serialization configured yet, so serialization exceptions happens. The tests cannot detect these because of mocking.
+- Remaining issues are written as `TODO` comments.
+
+Later experimental branches in this repository:
+
+| Branch | Content |
+|---|---|
+| `feat/sensor-monitoring-tasks-reviewed-with-kafka-and-outbox` | Kafka container is wired and outbox pattern implemented |
+
+---
+
 ## 📋 Project Tasks
 
 A detailed project description and the remaining tasks can be found in the [TASKS.md](./TASKS.md) file located in the root directory.
