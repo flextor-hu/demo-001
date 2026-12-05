@@ -2,6 +2,7 @@ package com.aldisued.iot.monitoring.service;
 
 import com.aldisued.iot.monitoring.dto.AlertDto;
 import com.aldisued.iot.monitoring.entity.Alert;
+import com.aldisued.iot.monitoring.entity.Sensor;
 import com.aldisued.iot.monitoring.repository.AlertRepository;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
 import java.util.Optional;
@@ -9,9 +10,12 @@ import java.util.UUID;
 import org.springframework.data.domain.Sort;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class AlertService {
+
+  private static final String TOPIC = "alerts";
 
   private final AlertRepository alertRepository;
   private final SensorRepository sensorRepository;
@@ -24,9 +28,20 @@ public class AlertService {
     this.kafkaTemplate = kafkaTemplate;
   }
 
+  @Transactional
   public Alert saveAlert(AlertDto alertDto) {
-    // TODO: Task 6
-    return null;
+    Optional<Sensor> sensor = sensorRepository.findById(alertDto.sensorId());
+    if (!sensor.isPresent()) {
+      return null;
+    }
+    Alert alert =
+        new Alert(
+            alertDto.message(),
+            alertDto.timestamp(),
+            sensor.get());
+    alertRepository.save(alert);
+    kafkaTemplate.send(TOPIC, alertDto);
+    return alert;
   }
 
   public AlertDto findLastAlertBySensorId(UUID sensorId) {
