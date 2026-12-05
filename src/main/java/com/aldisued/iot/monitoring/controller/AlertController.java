@@ -1,7 +1,14 @@
 package com.aldisued.iot.monitoring.controller;
 
+import com.aldisued.iot.monitoring.dto.AlertDto;
 import com.aldisued.iot.monitoring.service.AlertService;
+import java.util.UUID;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -14,4 +21,14 @@ public class AlertController {
     this.alertService = alertService;
   }
 
+  @GetMapping(path = "/latest")
+  public ResponseEntity<?> getLatest(@RequestParam UUID sensorId) {
+    AlertDto alertDto = alertService.findLastAlertBySensorId(sensorId);
+    if (alertDto == null) {
+      return ResponseEntity.of(
+          ProblemDetail.forStatusAndDetail(
+              HttpStatus.NOT_FOUND, "No alert found")).build();
+    }
+    return ResponseEntity.ok(alertDto);
+  }
 }
