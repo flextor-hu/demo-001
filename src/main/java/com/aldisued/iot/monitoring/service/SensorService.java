@@ -4,6 +4,7 @@ import com.aldisued.iot.monitoring.dto.SensorDto;
 import com.aldisued.iot.monitoring.entity.Sensor;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class SensorService {
@@ -14,8 +15,7 @@ public class SensorService {
     this.sensorRepository = sensorRepository;
   }
 
-  // TODO(general): make persistence methods transactional,
-  //   force uniqueness close to persistence layer (db constraint) as well (instead of pre-checking)
+  @Transactional
   public Sensor saveSensor(SensorDto sensor) {
     return sensorRepository.save(new Sensor(
         sensor.name(),

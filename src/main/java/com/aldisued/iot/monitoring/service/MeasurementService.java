@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class MeasurementService {
@@ -18,7 +19,7 @@ public class MeasurementService {
     this.sensorReadingRepository = sensorReadingRepository;
   }
 
-  // TODO(general): transactional(readonly) for query only db access methods
+  @Transactional(readOnly = true)
   public List<Double> getMeasurementValuesBySensorType(SensorType sensorType, LocalDateTime from,
       LocalDateTime to) {
     List<SensorReading> sensorReadings = sensorReadingRepository
@@ -30,7 +31,7 @@ public class MeasurementService {
     return values;
   }
 
-  // TODO(general): transactional(readonly) for query only db access methods
+  @Transactional(readOnly = true)
   public Optional<Double> getAverageTemperature(LocalDateTime from, LocalDateTime to) {
     return Optional.ofNullable(sensorReadingRepository
         .findAverageValueBySensorTypeAndTimestampBetween(SensorType.TEMPERATURE, from, to));

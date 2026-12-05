@@ -53,7 +53,7 @@ public class AlertService {
     return alert;
   }
 
-  // TODO(general): transactional(readonly) for query only db access methods
+  @Transactional(readOnly = true)
   public AlertDto findLastAlertBySensorId(UUID sensorId) {
     Optional<Alert> latestAlert = alertRepository.findFirstBySensorId(
         sensorId,
