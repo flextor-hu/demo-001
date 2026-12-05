@@ -7,6 +7,8 @@ import com.aldisued.iot.monitoring.repository.AlertRepository;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
 import java.util.Optional;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Sort;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
@@ -15,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class AlertService {
 
+  private static final Logger LOG = LoggerFactory.getLogger(AlertService.class);
   private static final String TOPIC = "alerts";
 
   private final AlertRepository alertRepository;
@@ -40,7 +43,13 @@ public class AlertService {
             alertDto.timestamp(),
             sensor.get());
     alertRepository.save(alert);
-    kafkaTemplate.send(TOPIC, alertDto);
+    // TODO: proper async message delivery or outbox is recommended
+    try {
+      kafkaTemplate.send(TOPIC, alertDto);
+    } catch (Exception ex) {
+      // workaround
+      LOG.warn("Alert for sensor {} not published to Kafka", alertDto.sensorId(), ex);
+    }
     return alert;
   }
 
