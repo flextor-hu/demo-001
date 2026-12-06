@@ -11,6 +11,11 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
+// TODO(general): consider using Instant instead of LocalDateTime for timezone handling,
+//   check timezone (and locale) handling across multiple system components,
+//   consider auto set / update of timestamp values in db (if source of truth is not reliable),
+//   consider using UUIDv7 timestamp embedded ids,
+//   consider checking for incoming illegal control bytes in String => varchar values
 @Table(name = "sensor_readings")
 @Entity
 public class SensorReading {
